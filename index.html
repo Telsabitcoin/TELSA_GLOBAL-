@@ -8,58 +8,73 @@
 
 <style>
 * {
-  box-sizing: border-box;
   margin: 0;
   padding: 0;
+  box-sizing: border-box;
   font-family: Arial, sans-serif;
 }
 
 body {
   background: #080808;
   color: #fff;
+  min-height: 100vh;
 }
 
 header {
+  min-height: 75px;
+  padding: 15px 6%;
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  padding: 20px;
+  justify-content: space-between;
   border-bottom: 1px solid #30250b;
+  background: #0c0c0c;
 }
 
 .logo {
   color: #e5b83d;
   font-size: 23px;
   font-weight: bold;
+  letter-spacing: 1px;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 15px;
 }
 
 nav button {
   background: none;
   border: none;
   color: white;
-  margin-left: 10px;
   cursor: pointer;
   font-size: 14px;
 }
 
+nav button:hover,
+.link:hover {
+  color: #f0c650;
+}
+
 .hero {
   text-align: center;
-  padding: 90px 20px;
+  padding: 110px 20px 100px;
 }
 
 .hero h1 {
   color: #e5b83d;
-  font-size: 38px;
-  margin-bottom: 18px;
+  font-size: clamp(30px, 6vw, 48px);
+  margin-bottom: 20px;
 }
 
 .hero p {
-  color: #bbb;
-  line-height: 1.7;
+  color: #aaa;
+  line-height: 1.8;
+  max-width: 570px;
+  margin: auto;
 }
 
 .btn {
-  display: inline-block;
   background: #d6a62c;
   color: #080808;
   border: none;
@@ -75,33 +90,37 @@ nav button {
 }
 
 .section {
-  max-width: 450px;
+  width: 100%;
+  max-width: 460px;
+  padding: 25px 20px;
   margin: 35px auto;
-  padding: 20px;
 }
 
 .card {
   background: #121212;
   border: 1px solid #493817;
   border-radius: 10px;
-  padding: 25px;
+  padding: 28px 23px;
+  box-shadow: 0 10px 35px #000;
 }
 
 .card h2 {
-  text-align: center;
   color: #e5b83d;
-  margin-bottom: 20px;
+  text-align: center;
+  margin-bottom: 23px;
+  font-size: 25px;
 }
 
 input {
   width: 100%;
-  padding: 14px;
+  padding: 15px;
   margin: 9px 0;
-  background: #080808;
+  background: #090909;
   border: 1px solid #444;
-  color: white;
   border-radius: 5px;
+  color: white;
   outline: none;
+  font-size: 15px;
 }
 
 input:focus {
@@ -113,18 +132,18 @@ input:focus {
 }
 
 .password-box input {
-  padding-right: 48px;
+  padding-right: 50px;
 }
 
 .eye {
   position: absolute;
   right: 12px;
-  top: 20px;
+  top: 21px;
   border: none;
-  background: none;
+  background: transparent;
   color: #e5b83d;
-  font-size: 19px;
   cursor: pointer;
+  font-size: 19px;
 }
 
 .full {
@@ -132,19 +151,20 @@ input:focus {
 }
 
 .link {
-  color: #e5b83d;
   text-align: center;
-  margin-top: 17px;
+  color: #e5b83d;
   cursor: pointer;
   font-size: 14px;
+  margin-top: 18px;
 }
 
 .message {
   color: #e5b83d;
-  text-align: center;
   font-size: 14px;
   line-height: 1.6;
-  margin-top: 15px;
+  text-align: center;
+  margin-top: 16px;
+  overflow-wrap: anywhere;
 }
 
 .hidden {
@@ -152,9 +172,9 @@ input:focus {
 }
 
 .dashboard {
-  max-width: 700px;
-  margin: 40px auto;
-  padding: 20px;
+  max-width: 850px;
+  padding: 35px 20px;
+  margin: 30px auto;
 }
 
 .dashboard h2 {
@@ -165,14 +185,24 @@ input:focus {
 .info {
   background: #121212;
   border: 1px solid #493817;
-  border-radius: 8px;
-  padding: 20px;
+  border-radius: 9px;
+  padding: 23px;
+  margin-bottom: 18px;
   line-height: 2;
-  margin-bottom: 15px;
+  overflow-wrap: anywhere;
 }
 
 .gold {
   color: #e5b83d;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  margin-top: 50px;
+  border-top: 1px solid #30250b;
+  color: #777;
+  font-size: 13px;
 }
 
 @media(max-width: 500px) {
@@ -181,11 +211,19 @@ input:focus {
   }
 
   .logo {
-    font-size: 18px;
+    font-size: 17px;
   }
 
-  .hero h1 {
-    font-size: 29px;
+  nav {
+    gap: 9px;
+  }
+
+  nav button {
+    font-size: 12px;
+  }
+
+  .hero {
+    padding-top: 80px;
   }
 }
 </style>
@@ -196,7 +234,7 @@ input:focus {
 <header>
   <div class="logo">TELSA BITCOIN</div>
 
-  <nav>
+  <nav id="navigation">
     <button onclick="showPage('home')">Home</button>
     <button onclick="showPage('login')">Login</button>
     <button onclick="showPage('register')">Register</button>
@@ -210,7 +248,7 @@ input:focus {
 
     <p>
       Your digital asset platform.
-      Access your account securely.
+      Access your account securely and manage your profile.
     </p>
 
     <button class="btn" onclick="showPage('register')">
@@ -228,37 +266,44 @@ input:focus {
   <div class="card">
     <h2>Create Account</h2>
 
-    <input id="regName"
+    <input
+      id="regName"
       type="text"
       placeholder="Full Name"
-      autocomplete="name">
+      autocomplete="name"
+    >
 
-    <input id="regEmail"
+    <input
+      id="regEmail"
       type="email"
       placeholder="Email Address"
-      autocomplete="email">
+      autocomplete="email"
+    >
 
     <div class="password-box">
-      <input id="regPassword"
+      <input
+        id="regPassword"
         type="password"
         placeholder="Create Password"
-        autocomplete="new-password">
-
+        autocomplete="new-password"
+      >
       <button class="eye" type="button"
         onclick="togglePassword('regPassword',this)">👁</button>
     </div>
 
     <div class="password-box">
-      <input id="confirmPassword"
+      <input
+        id="confirmPassword"
         type="password"
         placeholder="Confirm Password"
-        autocomplete="new-password">
-
+        autocomplete="new-password"
+      >
       <button class="eye" type="button"
         onclick="togglePassword('confirmPassword',this)">👁</button>
     </div>
 
-    <button class="btn full" onclick="registerUser()">
+    <button class="btn full" id="registerButton"
+      onclick="registerUser()">
       Create Account
     </button>
 
@@ -273,24 +318,28 @@ input:focus {
 <!-- LOGIN -->
 <section id="login" class="section hidden">
   <div class="card">
-    <h2>Login</h2>
+    <h2>Welcome Back</h2>
 
-    <input id="loginEmail"
+    <input
+      id="loginEmail"
       type="email"
       placeholder="Email Address"
-      autocomplete="email">
+      autocomplete="email"
+    >
 
     <div class="password-box">
-      <input id="loginPassword"
+      <input
+        id="loginPassword"
         type="password"
         placeholder="Password"
-        autocomplete="current-password">
-
+        autocomplete="current-password"
+      >
       <button class="eye" type="button"
         onclick="togglePassword('loginPassword',this)">👁</button>
     </div>
 
-    <button class="btn full" onclick="loginUser()">
+    <button class="btn full" id="loginButton"
+      onclick="loginUser()">
       Login
     </button>
 
@@ -311,17 +360,19 @@ input:focus {
   <div class="card">
     <h2>Forgot Password?</h2>
 
-    <p style="color:#bbb;text-align:center;line-height:1.7">
+    <p style="color:#aaa;text-align:center;line-height:1.7">
       Enter your registered email address to receive a password reset link.
     </p>
 
-    <input id="resetEmail"
+    <input
+      id="resetEmail"
       type="email"
       placeholder="Email Address"
-      autocomplete="email">
+      autocomplete="email"
+    >
 
     <button class="btn full" onclick="resetPassword()">
-      Reset Password
+      Send Reset Link
     </button>
 
     <p class="link" onclick="showPage('login')">
@@ -332,13 +383,14 @@ input:focus {
   </div>
 </section>
 
-<!-- VERIFY EMAIL -->
+<!-- EMAIL VERIFICATION -->
 <section id="verify" class="section hidden">
   <div class="card">
-    <h2>Email Verification</h2>
+    <h2>Verify Your Email</h2>
 
-    <p style="color:#bbb;text-align:center;line-height:1.7">
+    <p style="color:#aaa;text-align:center;line-height:1.7">
       Check your email and click the verification link.
+      Return here after completing verification.
     </p>
 
     <button class="btn full" onclick="checkVerification()">
@@ -368,38 +420,35 @@ input:focus {
   </button>
 </section>
 
-<!-- FIREBASE -->
+<footer>
+  TELSA BITCOIN
+</footer>
+
+<!-- FIREBASE SDK -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 
 <script>
 
-// ADD YOUR FIREBASE WEB APP CONFIGURATION HERE
+// YOUR FIREBASE CONFIGURATION
 
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT_ID.appspot.com",
-  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-  appId: "YOUR_APP_ID"
+  apiKey: "AIzaSyBvuwCnVpm2ZfMS_1APgzU0nsj2zDnjYhw",
+  authDomain: "telsabitcoin.firebaseapp.com",
+  projectId: "telsabitcoin",
+  storageBucket: "telsabitcoin.firebasestorage.app",
+  messagingSenderId: "406698127392",
+  appId: "1:406698127392:web:0b9119ace5aafc8a698c45",
+  measurementId: "G-LC5XXHB67P"
 };
 
-let auth = null;
-let firebaseReady = false;
+// INITIALIZE FIREBASE
 
-try {
-  if (
-    firebaseConfig.apiKey !== "YOUR_API_KEY" &&
-    firebaseConfig.projectId !== "YOUR_PROJECT_ID"
-  ) {
-    firebase.initializeApp(firebaseConfig);
-    auth = firebase.auth();
-    firebaseReady = true;
-  }
-} catch (error) {
-  console.error(error);
-}
+firebase.initializeApp(firebaseConfig);
+
+const auth = firebase.auth();
+
+auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
 
 // NAVIGATION
 
@@ -418,10 +467,11 @@ function showPage(page) {
   });
 
   document.getElementById(page).classList.remove("hidden");
+
   window.scrollTo(0, 0);
 }
 
-// SHOW / HIDE PASSWORD
+// PASSWORD VISIBILITY
 
 function togglePassword(id, button) {
   const field = document.getElementById(id);
@@ -435,16 +485,7 @@ function togglePassword(id, button) {
   }
 }
 
-// FIREBASE CHECK
-
-function ready() {
-  if (!firebaseReady) {
-    alert("Connect your Firebase configuration first.");
-    return false;
-  }
-
-  return true;
-}
+// MESSAGES
 
 function message(id, text) {
   document.getElementById(id).textContent = text;
@@ -453,15 +494,17 @@ function message(id, text) {
 // REGISTER
 
 async function registerUser() {
-  if (!ready()) return;
+  const button = document.getElementById("registerButton");
 
   const name = document.getElementById("regName").value.trim();
   const email = document.getElementById("regEmail").value.trim();
   const password = document.getElementById("regPassword").value;
   const confirm = document.getElementById("confirmPassword").value;
 
+  message("registerMessage", "");
+
   if (!name || !email || !password || !confirm) {
-    message("registerMessage", "Complete all fields.");
+    message("registerMessage", "Please complete all fields.");
     return;
   }
 
@@ -475,9 +518,14 @@ async function registerUser() {
     return;
   }
 
+  button.disabled = true;
+  button.textContent = "Creating Account...";
+
   try {
-    const result =
-      await auth.createUserWithEmailAndPassword(email, password);
+    const result = await auth.createUserWithEmailAndPassword(
+      email,
+      password
+    );
 
     await result.user.updateProfile({
       displayName: name
@@ -485,53 +533,65 @@ async function registerUser() {
 
     await result.user.sendEmailVerification();
 
-    message("registerMessage", "Account created. Please verify your email.");
-
     showPage("verify");
+    message("verifyMessage", "Account created. Please verify your email.");
 
   } catch (error) {
-    message("registerMessage", error.message);
+    message("registerMessage", getErrorMessage(error));
+  } finally {
+    button.disabled = false;
+    button.textContent = "Create Account";
   }
 }
 
 // LOGIN
 
 async function loginUser() {
-  if (!ready()) return;
+  const button = document.getElementById("loginButton");
 
   const email = document.getElementById("loginEmail").value.trim();
   const password = document.getElementById("loginPassword").value;
+
+  message("loginMessage", "");
 
   if (!email || !password) {
     message("loginMessage", "Enter your email and password.");
     return;
   }
 
+  button.disabled = true;
+  button.textContent = "Logging in...";
+
   try {
-    const result =
-      await auth.signInWithEmailAndPassword(email, password);
+    const result = await auth.signInWithEmailAndPassword(
+      email,
+      password
+    );
 
     await result.user.reload();
 
-    if (!result.user.emailVerified) {
+    if (!auth.currentUser.emailVerified) {
       showPage("verify");
-      message("verifyMessage", "Please verify your email first.");
+      message("verifyMessage", "Please verify your email before continuing.");
       return;
     }
 
-    showDashboard(result.user);
+    showDashboard(auth.currentUser);
 
   } catch (error) {
-    message("loginMessage", error.message);
+    message("loginMessage", getErrorMessage(error));
+  } finally {
+    button.disabled = false;
+    button.textContent = "Login";
   }
 }
 
 // FORGOT PASSWORD
 
 async function resetPassword() {
-  if (!ready()) return;
-
   const email = document.getElementById("resetEmail").value.trim();
+
+  message("resetMessage", "");
 
   if (!email) {
     message("resetMessage", "Enter your email address.");
@@ -543,23 +603,21 @@ async function resetPassword() {
 
     message(
       "resetMessage",
-      "If an account exists for that address, a reset link will be sent. Check your inbox."
+      "If an account exists for that email, a reset link will be sent. Check your inbox."
     );
 
   } catch (error) {
     if (error.code === "auth/invalid-email") {
       message("resetMessage", "Enter a valid email address.");
     } else {
-      message("resetMessage", "Unable to send reset email. Please try again.");
+      message("resetMessage", "Unable to send the reset email. Please try again.");
     }
   }
 }
 
-// EMAIL VERIFICATION
+// VERIFY EMAIL
 
 async function checkVerification() {
-  if (!ready()) return;
-
   const user = auth.currentUser;
 
   if (!user) {
@@ -573,17 +631,17 @@ async function checkVerification() {
     if (auth.currentUser.emailVerified) {
       showDashboard(auth.currentUser);
     } else {
-      message("verifyMessage", "Your email is not verified yet.");
+      message("verifyMessage", "Your email has not been verified yet.");
     }
 
   } catch (error) {
-    message("verifyMessage", error.message);
+    message("verifyMessage", getErrorMessage(error));
   }
 }
 
-async function resendVerification() {
-  if (!ready()) return;
+// RESEND VERIFICATION
 
+async function resendVerification() {
   const user = auth.currentUser;
 
   if (!user) {
@@ -593,9 +651,11 @@ async function resendVerification() {
 
   try {
     await user.sendEmailVerification();
-    message("verifyMessage", "Verification email sent again.");
+
+    message("verifyMessage", "Verification email sent.");
+
   } catch (error) {
-    message("verifyMessage", error.message);
+    message("verifyMessage", getErrorMessage(error));
   }
 }
 
@@ -613,29 +673,44 @@ function showDashboard(user) {
 // LOGOUT
 
 async function logoutUser() {
-  if (!ready()) return;
-
   try {
     await auth.signOut();
     showPage("home");
   } catch (error) {
-    alert("Unable to log out. Try again.");
+    alert("Unable to log out. Please try again.");
   }
 }
 
-// AUTHENTICATION STATE
+// ERROR MESSAGES
 
-if (firebaseReady) {
-  auth.onAuthStateChanged(user => {
-    if (user && user.emailVerified) {
-      showDashboard(user);
-    } else if (user) {
-      showPage("verify");
-    } else {
-      showPage("home");
-    }
-  });
+function getErrorMessage(error) {
+  const errors = {
+    "auth/email-already-in-use": "This email already has an account.",
+    "auth/invalid-email": "Enter a valid email address.",
+    "auth/weak-password": "Choose a stronger password.",
+    "auth/user-not-found": "Account not found.",
+    "auth/wrong-password": "Incorrect email or password.",
+    "auth/invalid-credential": "Incorrect email or password.",
+    "auth/too-many-requests": "Too many attempts. Please try again later.",
+    "auth/network-request-failed": "Check your internet connection."
+  };
+
+  return errors[error.code] || "Something went wrong. Please try again.";
 }
+
+// AUTOMATIC LOGIN CHECK
+
+auth.onAuthStateChanged(user => {
+  if (user) {
+    if (user.emailVerified) {
+      showDashboard(user);
+    } else {
+      showPage("verify");
+    }
+  } else {
+    showPage("home");
+  }
+});
 
 </script>
 
