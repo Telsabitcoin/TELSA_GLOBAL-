@@ -1,0 +1,642 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TELSA Bitcoin</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #080808;
+  color: white;
+}
+
+header {
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #30250b;
+}
+
+.logo {
+  color: #d6a62c;
+  font-size: 23px;
+  font-weight: bold;
+}
+
+nav button {
+  background: none;
+  border: 0;
+  color: white;
+  margin-left: 12px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.hero {
+  text-align: center;
+  padding: 75px 20px;
+}
+
+.hero h1 {
+  font-size: 38px;
+  color: #e5b83d;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  color: #bbb;
+  line-height: 1.7;
+  max-width: 600px;
+  margin: auto;
+}
+
+.gold {
+  color: #e5b83d;
+}
+
+.btn {
+  background: #d6a62c;
+  color: #080808;
+  border: none;
+  padding: 13px 20px;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 18px;
+}
+
+.btn:hover {
+  background: #f0c650;
+}
+
+.section {
+  padding: 35px 20px;
+  max-width: 500px;
+  margin: auto;
+}
+
+.card {
+  background: #121212;
+  border: 1px solid #493817;
+  border-radius: 10px;
+  padding: 25px;
+  margin-top: 25px;
+}
+
+.card h2 {
+  color: #e5b83d;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  background: #080808;
+  border: 1px solid #444;
+  color: white;
+  border-radius: 5px;
+  margin: 9px 0;
+  outline: none;
+}
+
+input:focus {
+  border-color: #d6a62c;
+}
+
+.password-box {
+  position: relative;
+}
+
+.password-box input {
+  padding-right: 48px;
+}
+
+.eye {
+  position: absolute;
+  right: 12px;
+  top: 21px;
+  background: none;
+  border: none;
+  color: #d6a62c;
+  cursor: pointer;
+  font-size: 19px;
+}
+
+.link {
+  color: #e5b83d;
+  cursor: pointer;
+  text-align: center;
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+.message {
+  color: #e5b83d;
+  font-size: 14px;
+  line-height: 1.5;
+  margin-top: 15px;
+  text-align: center;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.dashboard {
+  max-width: 700px;
+  margin: 35px auto;
+  padding: 20px;
+}
+
+.dashboard h2 {
+  color: #e5b83d;
+  margin-bottom: 15px;
+}
+
+.info {
+  background: #151515;
+  border: 1px solid #493817;
+  padding: 20px;
+  border-radius: 8px;
+  margin-top: 15px;
+  line-height: 1.8;
+}
+
+footer {
+  text-align: center;
+  padding: 30px 15px;
+  color: #777;
+  font-size: 12px;
+  line-height: 1.8;
+  border-top: 1px solid #30250b;
+  margin-top: 50px;
+}
+
+@media(max-width: 500px) {
+  .hero h1 {
+    font-size: 29px;
+  }
+
+  header {
+    padding: 15px;
+  }
+
+  .logo {
+    font-size: 19px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">TELSA <span class="gold">BITCOIN</span></div>
+  <nav id="navigation">
+    <button onclick="showPage('home')">Home</button>
+    <button onclick="showPage('login')">Login</button>
+    <button onclick="showPage('register')">Register</button>
+  </nav>
+</header>
+
+<!-- HOME -->
+<div id="home">
+  <section class="hero">
+    <h1>Welcome to TELSA Bitcoin</h1>
+    <p>
+      Explore Bitcoin and learn about digital assets
+      through a simple, modern information platform.
+    </p>
+    <button class="btn" onclick="showPage('register')">
+      Create Account
+    </button>
+    <button class="btn" onclick="showPage('login')">
+      Sign In
+    </button>
+  </section>
+</div>
+
+<!-- REGISTER -->
+<section id="register" class="section hidden">
+  <div class="card">
+    <h2>Create Your Account</h2>
+
+    <input id="regName" type="text" placeholder="Full name" autocomplete="name">
+
+    <input id="regEmail" type="email" placeholder="Email address" autocomplete="email">
+
+    <div class="password-box">
+      <input id="regPassword" type="password" placeholder="Create password" autocomplete="new-password">
+      <button class="eye" type="button" onclick="togglePassword('regPassword',this)" aria-label="Show password">👁</button>
+    </div>
+
+    <div class="password-box">
+      <input id="confirmPassword" type="password" placeholder="Confirm password" autocomplete="new-password">
+      <button class="eye" type="button" onclick="togglePassword('confirmPassword',this)" aria-label="Show password">👁</button>
+    </div>
+
+    <button class="btn" style="width:100%" onclick="registerUser()">
+      Create Account
+    </button>
+
+    <p class="link" onclick="showPage('login')">
+      Already have an account? Login
+    </p>
+
+    <p id="registerMessage" class="message"></p>
+  </div>
+</section>
+
+<!-- LOGIN -->
+<section id="login" class="section hidden">
+  <div class="card">
+    <h2>Welcome Back</h2>
+
+    <input id="loginEmail" type="email" placeholder="Email address" autocomplete="email">
+
+    <div class="password-box">
+      <input id="loginPassword" type="password" placeholder="Password" autocomplete="current-password">
+      <button class="eye" type="button" onclick="togglePassword('loginPassword',this)" aria-label="Show password">👁</button>
+    </div>
+
+    <button class="btn" style="width:100%" onclick="loginUser()">
+      Login
+    </button>
+
+    <p class="link" onclick="showPage('forgot')">
+      Forgot Password?
+    </p>
+
+    <p class="link" onclick="showPage('register')">
+      Don't have an account? Register
+    </p>
+
+    <p id="loginMessage" class="message"></p>
+  </div>
+</section>
+
+<!-- FORGOT PASSWORD -->
+<section id="forgot" class="section hidden">
+  <div class="card">
+    <h2>Reset Your Password</h2>
+
+    <p style="color:#bbb;text-align:center;line-height:1.6">
+      Enter the email address connected to your account.
+      We'll send you a password-reset link.
+    </p>
+
+    <input id="resetEmail" type="email" placeholder="Your email address" autocomplete="email">
+
+    <button class="btn" style="width:100%" onclick="resetPassword()">
+      Send Reset Link
+    </button>
+
+    <p class="link" onclick="showPage('login')">
+      Back to Login
+    </p>
+
+    <p id="resetMessage" class="message"></p>
+  </div>
+</section>
+
+<!-- EMAIL VERIFICATION -->
+<section id="verify" class="section hidden">
+  <div class="card">
+    <h2>Verify Your Email</h2>
+
+    <p style="color:#bbb;text-align:center;line-height:1.7">
+      Please check your inbox and click the verification
+      link we sent you. Once verified, return here.
+    </p>
+
+    <button class="btn" style="width:100%" onclick="checkVerification()">
+      I've Verified My Email
+    </button>
+
+    <button class="btn" style="width:100%" onclick="resendVerification()">
+      Resend Verification Email
+    </button>
+
+    <p id="verifyMessage" class="message"></p>
+  </div>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="dashboard hidden">
+  <h2>Account Dashboard</h2>
+
+  <div class="info">
+    <p>Welcome, <span class="gold" id="userName"></span></p>
+    <p>Email: <span id="userEmail"></span></p>
+    <p>Account status: <span class="gold">Verified</span></p>
+  </div>
+
+  <div class="info">
+    <h3 class="gold">About TELSA Bitcoin</h3>
+    <p>
+      Your account gives you access to our Bitcoin
+      information and educational platform.
+    </p>
+  </div>
+
+  <button class="btn" onclick="logoutUser()">Logout</button>
+</section>
+
+<footer>
+  TELSA Bitcoin<br>
+  Digital asset information and education platform.<br>
+  TELSA Bitcoin is not affiliated with Tesla, Inc. or Elon Musk.
+  No deposits, investment services, or Bitcoin transactions are offered here.
+</footer>
+
+<!-- FIREBASE -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+
+<script>
+// REPLACE THESE VALUES WITH YOUR FIREBASE WEB APP CONFIG
+
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+  projectId: "YOUR_PROJECT_ID",
+  storageBucket: "YOUR_PROJECT_ID.appspot.com",
+  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+  appId: "YOUR_APP_ID"
+};
+
+let auth = null;
+let firebaseReady = false;
+
+try {
+  if (
+    firebaseConfig.apiKey !== "YOUR_API_KEY" &&
+    firebaseConfig.projectId !== "YOUR_PROJECT_ID"
+  ) {
+    firebase.initializeApp(firebaseConfig);
+    auth = firebase.auth();
+    firebaseReady = true;
+  }
+} catch (error) {
+  console.error(error);
+}
+
+// PAGE NAVIGATION
+
+function showPage(page) {
+  const pages = [
+    "home",
+    "register",
+    "login",
+    "forgot",
+    "verify",
+    "dashboard"
+  ];
+
+  pages.forEach(id => {
+    document.getElementById(id).classList.add("hidden");
+  });
+
+  document.getElementById(page).classList.remove("hidden");
+  window.scrollTo(0, 0);
+}
+
+// PASSWORD VISIBILITY
+
+function togglePassword(id, button) {
+  const field = document.getElementById(id);
+
+  if (field.type === "password") {
+    field.type = "text";
+    button.textContent = "🙈";
+    button.setAttribute("aria-label", "Hide password");
+  } else {
+    field.type = "password";
+    button.textContent = "👁";
+    button.setAttribute("aria-label", "Show password");
+  }
+}
+
+function showMessage(id, message) {
+  document.getElementById(id).textContent = message;
+}
+
+function clearMessage(id) {
+  showMessage(id, "");
+}
+
+function ready() {
+  if (!firebaseReady) {
+    alert("Firebase is not connected yet. Add your Firebase configuration first.");
+    return false;
+  }
+  return true;
+}
+
+// REGISTER
+
+async function registerUser() {
+  if (!ready()) return;
+
+  const name = document.getElementById("regName").value.trim();
+  const email = document.getElementById("regEmail").value.trim();
+  const password = document.getElementById("regPassword").value;
+  const confirm = document.getElementById("confirmPassword").value;
+
+  clearMessage("registerMessage");
+
+  if (!name || !email || !password || !confirm) {
+    showMessage("registerMessage", "Please complete all fields.");
+    return;
+  }
+
+  if (password.length < 6) {
+    showMessage("registerMessage", "Password must contain at least 6 characters.");
+    return;
+  }
+
+  if (password !== confirm) {
+    showMessage("registerMessage", "Passwords do not match.");
+    return;
+  }
+
+  try {
+    const result = await auth.createUserWithEmailAndPassword(email, password);
+
+    await result.user.updateProfile({
+      displayName: name
+    });
+
+    await result.user.sendEmailVerification();
+
+    showMessage("registerMessage", "Account created. Check your email for the verification link.");
+
+    showPage("verify");
+
+  } catch (error) {
+    showMessage("registerMessage", error.message);
+  }
+}
+
+// LOGIN
+
+async function loginUser() {
+  if (!ready()) return;
+
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
+
+  clearMessage("loginMessage");
+
+  if (!email || !password) {
+    showMessage("loginMessage", "Enter your email and password.");
+    return;
+  }
+
+  try {
+    const result = await auth.signInWithEmailAndPassword(email, password);
+
+    await result.user.reload();
+
+    if (!result.user.emailVerified) {
+      showPage("verify");
+      showMessage("verifyMessage", "Please verify your email before entering your account.");
+      return;
+    }
+
+    showDashboard(result.user);
+
+  } catch (error) {
+    showMessage("loginMessage", error.message);
+  }
+}
+
+// FORGOT PASSWORD
+
+async function resetPassword() {
+  if (!ready()) return;
+
+  const email = document.getElementById("resetEmail").value.trim();
+
+  clearMessage("resetMessage");
+
+  if (!email) {
+    showMessage("resetMessage", "Please enter your email address.");
+    return;
+  }
+
+  try {
+    await auth.sendPasswordResetEmail(email);
+
+    showMessage(
+      "resetMessage",
+      "If an account exists for that email, a password-reset link will be sent. Check your inbox and spam folder."
+    );
+
+  } catch (error) {
+    if (error.code === "auth/invalid-email") {
+      showMessage("resetMessage", "Please enter a valid email address.");
+    } else {
+      showMessage("resetMessage", "Unable to send the reset email. Please try again.");
+    }
+  }
+}
+
+// EMAIL VERIFICATION
+
+async function checkVerification() {
+  if (!ready()) return;
+
+  const user = auth.currentUser;
+
+  if (!user) {
+    showPage("login");
+    return;
+  }
+
+  try {
+    await user.reload();
+
+    if (auth.currentUser.emailVerified) {
+      showDashboard(auth.currentUser);
+    } else {
+      showMessage("verifyMessage", "Your email is not verified yet. Check your inbox.");
+    }
+
+  } catch (error) {
+    showMessage("verifyMessage", error.message);
+  }
+}
+
+async function resendVerification() {
+  if (!ready()) return;
+
+  const user = auth.currentUser;
+
+  if (!user) {
+    showMessage("verifyMessage", "Please log in first.");
+    return;
+  }
+
+  try {
+    await user.sendEmailVerification();
+    showMessage("verifyMessage", "A new verification email has been sent.");
+  } catch (error) {
+    showMessage("verifyMessage", error.message);
+  }
+}
+
+// DASHBOARD
+
+function showDashboard(user) {
+  document.getElementById("userName").textContent =
+    user.displayName || "Account holder";
+
+  document.getElementById("userEmail").textContent = user.email;
+
+  showPage("dashboard");
+}
+
+// LOGOUT
+
+async function logoutUser() {
+  if (!ready()) return;
+
+  try {
+    await auth.signOut();
+    showPage("home");
+  } catch (error) {
+    alert("Unable to log out. Please try again.");
+  }
+}
+
+// CHECK AUTHENTICATION STATE
+
+if (firebaseReady) {
+  auth.onAuthStateChanged(user => {
+    if (user && user.emailVerified) {
+      showDashboard(user);
+    } else if (user) {
+      showPage("verify");
+    } else {
+      showPage("home");
+    }
+  });
+} else {
+  showPage("home");
+}
+</script>
+
+</body>
+</html>
