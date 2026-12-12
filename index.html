@@ -3,281 +3,267 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TELSA Bitcoin</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TELSA Bitcoin | Global Account</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{--gold:#d6ad45;--panel:#151515}
-body{background:#080808;color:white;font-family:Arial,sans-serif}
-header{padding:20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #292929}
-.logo{color:var(--gold);font-size:21px;font-weight:bold}
-main{max-width:950px;margin:auto;padding:22px}
-button{background:var(--gold);color:#111;border:0;border-radius:8px;padding:14px 18px;font-weight:bold;cursor:pointer}
-.secondary{background:#292929;color:white}
-.page{display:none}
-.page.active{display:block}
-.card{background:var(--panel);border:1px solid #303030;border-radius:14px;padding:24px;margin:18px 0}
-.auth{max-width:430px;margin:40px auto}
-input{width:100%;padding:14px;margin:9px 0;background:#090909;color:white;border:1px solid #444;border-radius:7px}
-.auth button{width:100%;margin-top:12px}
-.link{color:var(--gold);display:inline-block;margin-top:16px;cursor:pointer}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;margin-top:22px}
-.amount{font-size:30px;color:var(--gold);font-weight:bold;margin:12px 0}
-.muted{color:#aaa;line-height:1.6}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
-.status{color:var(--gold);margin-top:15px}
-footer{text-align:center;padding:30px;color:#777}
+*{box-sizing:border-box}
+body{margin:0;background:#080b12;color:#fff;font-family:Arial,sans-serif}
+header{padding:22px;text-align:center;background:#111827;border-bottom:1px solid #303747}
+.logo{font-size:27px;font-weight:bold;color:#e9b949;letter-spacing:2px}
+main{max-width:440px;margin:35px auto;padding:20px}
+.panel{background:#111827;padding:25px;border-radius:14px;border:1px solid #303747}
+h2{color:#e9b949;text-align:center}
+p{color:#c3c8d2;line-height:1.5;text-align:center}
+input{width:100%;padding:14px;margin:9px 0;background:#080b12;border:1px solid #394456;border-radius:8px;color:white;font-size:15px}
+button{width:100%;padding:14px;margin-top:12px;border:0;border-radius:8px;background:#e9b949;color:#111;font-weight:bold;font-size:15px;cursor:pointer}
+button.secondary{background:#263244;color:white}
+a{color:#e9b949;cursor:pointer}
+.small{text-align:center;font-size:14px;margin-top:17px}
+.hidden{display:none}
+.balance{font-size:32px;color:#e9b949;text-align:center;font-weight:bold;margin:20px 0}
+.info{background:#080b12;padding:15px;border-radius:9px;margin:12px 0}
+#message{font-size:14px;color:#e9b949;margin-top:12px;text-align:center}
 </style>
 </head>
 <body>
 
 <header>
- <div class="logo">TELSA BITCOIN</div>
- <button class="secondary" id="topLogin" onclick="showPage('login')">Login</button>
+<div class="logo">TELSA BITCOIN</div>
+<p>Global Digital Account</p>
 </header>
 
 <main>
 
-<section id="home" class="page active">
- <div style="text-align:center;padding:65px 5px">
-  <h1>Welcome to TELSA Bitcoin</h1>
-  <p class="muted" style="margin-top:12px">Access your account and portfolio.</p>
-  <div class="actions" style="justify-content:center">
-   <button onclick="showPage('register')">Create Account</button>
-   <button class="secondary" onclick="showPage('login')">Login</button>
-  </div>
- </div>
+<section id="home" class="panel">
+<h2>Welcome</h2>
+<p>Access your TELSA Bitcoin account.</p>
+<button onclick="show('login')">Sign In</button>
+<button class="secondary" onclick="show('register')">Create Account</button>
 </section>
 
-<section id="register" class="page">
- <div class="card auth">
-  <h2>Create Account</h2>
-  <input id="regName" placeholder="Full Name">
-  <input id="regEmail" type="email" placeholder="Email Address">
-  <input id="regPassword" type="password" placeholder="Password">
-  <input id="regConfirm" type="password" placeholder="Confirm Password">
-  <button onclick="register()">Create Account</button>
-  <p class="link" onclick="showPage('login')">Already have an account? Login</p>
-  <p id="regMessage" class="status"></p>
- </div>
+<section id="register" class="panel hidden">
+<h2>Create Account</h2>
+<input id="regName" placeholder="Full name">
+<input id="regEmail" type="email" placeholder="Email address">
+<input id="regPassword" type="password" placeholder="Password">
+<button onclick="register()">Create Account</button>
+<p class="small"><a onclick="show('login')">Already registered? Sign in</a></p>
 </section>
 
-<section id="login" class="page">
- <div class="card auth">
-  <h2>Login</h2>
-  <input id="loginEmail" type="email" placeholder="Email Address">
-  <input id="loginPassword" type="password" placeholder="Password">
-  <button onclick="login()">Login</button>
-  <p class="link" onclick="showPage('forgot')">Forgot Password?</p>
-  <p class="link" onclick="showPage('register')">Create an account</p>
-  <p id="loginMessage" class="status"></p>
- </div>
+<section id="login" class="panel hidden">
+<h2>Sign In</h2>
+<input id="loginEmail" type="email" placeholder="Email address">
+<input id="loginPassword" type="password" placeholder="Password">
+<button onclick="login()">Sign In</button>
+<p class="small"><a onclick="resetPassword()">Forgot password?</a></p>
+<p class="small"><a onclick="show('register')">Create a new account</a></p>
 </section>
 
-<section id="forgot" class="page">
- <div class="card auth">
-  <h2>Reset Password</h2>
-  <input id="resetEmail" type="email" placeholder="Email Address">
-  <button onclick="resetPassword()">Send Reset Link</button>
-  <p id="resetMessage" class="status"></p>
-  <p class="link" onclick="showPage('login')">Back to Login</p>
- </div>
+<section id="verify" class="panel hidden">
+<h2>Verify Your Email</h2>
+<p>A verification link has been sent to your email address. Open it to verify your account.</p>
+<button onclick="checkVerification()">I've Verified My Email</button>
+<button class="secondary" onclick="resendVerification()">Resend Verification Email</button>
 </section>
 
-<section id="verify" class="page">
- <div class="card auth">
-  <h2>Verify Your Email</h2>
-  <p class="muted">Check your inbox for the verification link.</p>
-  <button onclick="resendVerification()">Resend Verification Email</button>
-  <button class="secondary" onclick="checkVerification()">I've Verified My Email</button>
-  <p id="verifyMessage" class="status"></p>
- </div>
+<section id="dashboard" class="panel hidden">
+<h2>Account Dashboard</h2>
+<p>Welcome, <span id="userName">User</span></p>
+<div class="info">
+<p>Account Portfolio Target</p>
+<div class="balance">$100,000</div>
+<p>This is a displayed target value, not a confirmed account balance.</p>
+</div>
+<button onclick="show('payment')">Payment Options</button>
+<button class="secondary" onclick="show('account')">Account Details</button>
+<button class="secondary" onclick="logout()">Sign Out</button>
 </section>
 
-<section id="dashboard" class="page">
- <h1>Dashboard</h1>
- <p class="muted">Welcome, <span id="userName"></span></p>
-
- <div class="grid">
-  <div class="card">
-   <h3>Portfolio Target</h3>
-   <div class="amount">$100,000</div>
-  </div>
-  <div class="card">
-   <h3>Bitcoin</h3>
-   <div class="amount">BTC</div>
-  </div>
-  <div class="card">
-   <h3>Withdrawal PIN</h3>
-   <div class="amount">$1,000</div>
-   <button style="width:100%;margin-top:12px" onclick="showPage('payment')">Withdrawal PIN</button>
-  </div>
-  <div class="card">
-   <h3>Account Details</h3>
-   <p id="userEmail" class="muted"></p>
-   <p id="userStatus" class="muted"></p>
-  </div>
- </div>
- <div class="actions">
-  <button class="secondary" onclick="logout()">Logout</button>
- </div>
+<section id="payment" class="panel hidden">
+<h2>Payment Options</h2>
+<p>No payment method has been connected or verified.</p>
+<div class="info">
+<p>Payment status: Not connected</p>
+<p>Withdrawal status: Not available</p>
+</div>
+<button onclick="show('review')">Continue</button>
+<button class="secondary" onclick="show('dashboard')">Back</button>
 </section>
 
-<section id="payment" class="page">
- <div class="card" style="max-width:500px;margin:35px auto">
-  <h2>Payment Option</h2>
-  <p class="status">Payment option not connected</p>
-  <p class="muted" style="margin-top:15px">Your payment option has not been connected or verified.</p>
-  <button style="width:100%;margin-top:20px" onclick="showPage('proceed')">Continue</button>
-  <button class="secondary" style="width:100%;margin-top:12px" onclick="showPage('dashboard')">Back</button>
- </div>
+<section id="review" class="panel hidden">
+<h2>Account Review</h2>
+<div class="info">
+<p>Portfolio target</p>
+<div class="balance">$100,000</div>
+<p>Displayed payment option amount</p>
+<div class="balance">$1,000</div>
+</div>
+<p>Are you ready to proceed?</p>
+<button onclick="show('confirmation')">Proceed</button>
+<button class="secondary" onclick="show('dashboard')">Cancel</button>
 </section>
 
-<section id="proceed" class="page">
- <div class="card" style="max-width:500px;margin:35px auto">
-  <h2>Review Details</h2>
-  <p class="muted">Portfolio target</p>
-  <div class="amount">$100,000</div>
-  <p class="muted">PIN amount</p>
-  <div class="amount">$1,000</div>
-  <h3 style="margin-top:20px">Are you ready to proceed?</h3>
-  <div class="actions">
-   <button onclick="showPage('confirmation')">Proceed</button>
-   <button class="secondary" onclick="showPage('dashboard')">Cancel</button>
-  </div>
- </div>
+<section id="confirmation" class="panel hidden">
+<h2>Review Complete</h2>
+<p>Your account review is complete. No payment has been collected and no withdrawal has been processed.</p>
+<button onclick="show('dashboard')">Return to Dashboard</button>
 </section>
 
-<section id="confirmation" class="page">
- <div class="card" style="max-width:500px;margin:35px auto">
-  <h2>Request Details</h2>
-  <p class="muted">Your request has not been submitted for payment processing. No payment has been made.</p>
-  <button style="margin-top:20px" onclick="showPage('dashboard')">Return to Dashboard</button>
- </div>
+<section id="account" class="panel hidden">
+<h2>Account Details</h2>
+<div class="info">
+<p>Email: <span id="accountEmail"></span></p>
+<p>Authentication: Firebase</p>
+</div>
+<button class="secondary" onclick="show('dashboard')">Back to Dashboard</button>
 </section>
 
+<div id="message"></div>
 </main>
-
-<footer>TELSA BITCOIN</footer>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 
 <script>
-const firebaseConfig={
- apiKey:"AIzaSyBvuwCnVpm2ZfMS_1APgzU0nsj2zDnjYhw",
- authDomain:"telsabitcoin.firebaseapp.com",
- projectId:"telsabitcoin",
- storageBucket:"telsabitcoin.firebasestorage.app",
- messagingSenderId:"406698127392",
- appId:"1:406698127392:web:0b9119ace5aafc8a698c45",
- measurementId:"G-LC5XXHB67P"
+const firebaseConfig = {
+  apiKey: "AIzaSyBvuwCnVpm2ZfMS_1APgzU0nsj2zDnjYhw",
+  authDomain: "telsabitcoin.firebaseapp.com",
+  projectId: "telsabitcoin",
+  storageBucket: "telsabitcoin.firebasestorage.app",
+  messagingSenderId: "406698127392",
+  appId: "1:406698127392:web:0b9119ace5aafc8a698c45",
+  measurementId: "G-LC5XXHB67P"
 };
 
 firebase.initializeApp(firebaseConfig);
-const auth=firebase.auth();
+const auth = firebase.auth();
 
-function showPage(id){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- document.getElementById(id).classList.add('active');
- document.getElementById('topLogin').style.display=
- ['dashboard','payment','proceed','confirmation'].includes(id)?'none':'block';
+function show(id){
+  document.querySelectorAll("main section").forEach(section=>{
+    section.classList.add("hidden");
+  });
+  document.getElementById(id).classList.remove("hidden");
+  message("");
 }
 
-function msg(id,text){
- document.getElementById(id).textContent=text;
-}
-
-function errorText(e){
- const errors={
-  'auth/email-already-in-use':'This email already has an account.',
-  'auth/invalid-email':'Enter a valid email address.',
-  'auth/weak-password':'Choose a stronger password.',
-  'auth/invalid-credential':'Email or password is incorrect.',
-  'auth/too-many-requests':'Too many attempts. Try again later.'
- };
- return errors[e.code]||e.message;
+function message(text){
+  document.getElementById("message").textContent=text;
 }
 
 async function register(){
- const name=regName.value.trim();
- const email=regEmail.value.trim();
- const password=regPassword.value;
- const confirm=regConfirm.value;
+  const name=document.getElementById("regName").value.trim();
+  const email=document.getElementById("regEmail").value.trim();
+  const password=document.getElementById("regPassword").value;
 
- if(!name||!email||!password||!confirm)
-  return msg('regMessage','Complete all fields.');
- if(password!==confirm)
-  return msg('regMessage','Passwords do not match.');
+  if(!name||!email||!password){
+    message("Please complete all fields.");
+    return;
+  }
 
- try{
-  const result=await auth.createUserWithEmailAndPassword(email,password);
-  await result.user.updateProfile({displayName:name});
-  await result.user.sendEmailVerification();
-  showPage('verify');
-  msg('verifyMessage','Verification email sent. Check your inbox.');
- }catch(e){msg('regMessage',errorText(e));}
+  try{
+    const result=await auth.createUserWithEmailAndPassword(email,password);
+    await result.user.updateProfile({displayName:name});
+    await result.user.sendEmailVerification();
+    show("verify");
+    message("Verification email sent. Check your inbox and spam folder.");
+  }catch(error){
+    message(error.message);
+  }
 }
 
 async function login(){
- try{
-  const result=await auth.signInWithEmailAndPassword(
-   loginEmail.value.trim(),loginPassword.value
-  );
-  if(!result.user.emailVerified){
-   showPage('verify');
-   return msg('verifyMessage','Please verify your email first.');
+  const email=document.getElementById("loginEmail").value.trim();
+  const password=document.getElementById("loginPassword").value;
+
+  try{
+    const result=await auth.signInWithEmailAndPassword(email,password);
+    await result.user.reload();
+
+    if(!result.user.emailVerified){
+      show("verify");
+      message("Please verify your email before continuing.");
+      return;
+    }
+
+    openDashboard(result.user);
+  }catch(error){
+    message(error.message);
   }
-  showDashboard(result.user);
- }catch(e){msg('loginMessage',errorText(e));}
-}
-
-async function resetPassword(){
- if(!resetEmail.value.trim())
-  return msg('resetMessage','Enter your email address.');
- try{
-  await auth.sendPasswordResetEmail(resetEmail.value.trim());
-  msg('resetMessage','Reset link sent. Check your inbox.');
- }catch(e){msg('resetMessage',errorText(e));}
-}
-
-async function resendVerification(){
- if(!auth.currentUser)
-  return msg('verifyMessage','Please log in again.');
- try{
-  await auth.currentUser.sendEmailVerification();
-  msg('verifyMessage','Verification email sent again.');
- }catch(e){msg('verifyMessage',errorText(e));}
 }
 
 async function checkVerification(){
- if(!auth.currentUser)
-  return msg('verifyMessage','Please log in again.');
- try{
-  await auth.currentUser.reload();
-  if(auth.currentUser.emailVerified)showDashboard(auth.currentUser);
-  else msg('verifyMessage','Email is not verified yet. Check your inbox.');
- }catch(e){msg('verifyMessage',errorText(e));}
+  const user=auth.currentUser;
+  if(!user)return;
+
+  try{
+    await user.reload();
+    if(user.emailVerified){
+      openDashboard(user);
+    }else{
+      message("Your email is not verified yet.");
+    }
+  }catch(error){
+    message(error.message);
+  }
 }
 
-function showDashboard(user){
- document.getElementById('userName').textContent=user.displayName||'User';
- document.getElementById('userEmail').textContent=user.email;
- document.getElementById('userStatus').textContent=
- user.emailVerified?'Email verified':'Email not verified';
- showPage('dashboard');
+async function resendVerification(){
+  const user=auth.currentUser;
+  if(!user){
+    message("Please sign in again first.");
+    return;
+  }
+  try{
+    await user.sendEmailVerification();
+    message("A new verification email has been sent.");
+  }catch(error){
+    message(error.message);
+  }
+}
+
+async function resetPassword(){
+  const email=document.getElementById("loginEmail").value.trim();
+  if(!email){
+    message("Enter your email address first.");
+    return;
+  }
+  try{
+    await auth.sendPasswordResetEmail(email);
+    message("Password reset email sent. Check your inbox.");
+  }catch(error){
+    message(error.message);
+  }
+}
+
+function openDashboard(user){
+  document.getElementById("userName").textContent=
+    user.displayName||"User";
+  document.getElementById("accountEmail").textContent=user.email;
+  show("dashboard");
 }
 
 async function logout(){
- await auth.signOut();
- showPage('home');
+  try{
+    await auth.signOut();
+    show("home");
+    message("You have signed out.");
+  }catch(error){
+    message(error.message);
+  }
 }
 
-auth.onAuthStateChanged(user=>{
- if(user){
-  if(user.emailVerified)showDashboard(user);
-  else showPage('verify');
- }else showPage('home');
+auth.onAuthStateChanged(async user=>{
+  if(!user)return;
+  try{
+    await user.reload();
+    if(user.emailVerified){
+      openDashboard(user);
+    }else{
+      show("verify");
+    }
+  }catch(error){
+    message(error.message);
+  }
 });
 </script>
 </body>
